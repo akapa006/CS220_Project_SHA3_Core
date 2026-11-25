@@ -4,7 +4,7 @@ Report : Averaged Power
 	-nosplit
 Design : keccak
 Version: V-2023.12-SP5-4
-Date   : Sat Nov  7 22:08:39 2026
+Date   : Wed Nov 25 14:26:59 2026
 ****************************************
 
 Library(s) Used:
@@ -19,12 +19,12 @@ Wire Load Model Mode: enclosed
 
 Cell               Design       Wire_model  Library       Selection_type
 --------------------------------------------------------------------------------
-                   keccak       140000      saed32rvt_ss0p75v125c automatic-by-area
+                   keccak       70000       saed32rvt_ss0p75v125c automatic-by-area
 padder_            padder       8000        saed32rvt_ss0p75v125c automatic-by-area
 padder_/p0         padder1      8000        saed32rvt_ss0p75v125c automatic-by-area
-f_permutation_     f_permutation 140000     saed32rvt_ss0p75v125c automatic-by-area
-f_permutation_/rconst_ rconst2in1 ForQA     saed32rvt_ss0p75v125c automatic-by-area
-f_permutation_/round_ round2in1 140000      saed32rvt_ss0p75v125c automatic-by-area
+f_permutation_     f_permutation 70000      saed32rvt_ss0p75v125c automatic-by-area
+f_permutation_/rconst_ rconst   ForQA       saed32rvt_ss0p75v125c automatic-by-area
+f_permutation_/round_ round     35000       saed32rvt_ss0p75v125c automatic-by-area
 
 Power-specific unit information :
     Voltage Units = 1 V
@@ -43,18 +43,18 @@ Power-specific unit information :
                         Internal  Switching  Leakage    Total
 Power Group             Power     Power      Power      Power   (     %)  Attrs
 --------------------------------------------------------------------------------
-clock_network           2.967e-03    0.0000    0.0000 2.967e-03 ( 5.35%)  i
-register                7.226e-04 3.706e-04 2.982e-03 4.075e-03 ( 7.35%)  
-combinational              0.0326 6.349e-03 9.439e-03    0.0484 (87.30%)  
+clock_network           4.684e-03    0.0000    0.0000 4.684e-03 (15.62%)  i
+register                5.741e-04 5.431e-04 2.994e-03 4.111e-03 (13.71%)  
+combinational              0.0128 3.253e-03 5.176e-03    0.0212 (70.67%)  
 sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
 memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
 io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
 black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
 
-  Net Switching Power  = 6.719e-03   (12.12%)
-  Cell Internal Power  =    0.0363   (65.48%)
-  Cell Leakage Power   =    0.0124   (22.40%)
+  Net Switching Power  = 3.796e-03   (12.66%)
+  Cell Internal Power  =    0.0180   (60.09%)
+  Cell Leakage Power   = 8.170e-03   (27.25%)
                          ---------
-Total Power            =    0.0554  (100.00%)
+Total Power            =    0.0300  (100.00%)
 
 1
