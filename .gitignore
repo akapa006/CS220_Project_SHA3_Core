@@ -15,3 +15,10 @@ ucli.key
 *.fsdb
 *.vcd
 syn/cksum_dir/
+simv_vectors.daidir/
+*.hex
+# --- simulation build output and generated files (regenerate with sim/run_*.csh) ---
+simv*
+*.daidir/
+sim/*.log
+.nfs*
