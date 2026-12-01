@@ -1,0 +1,22 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : keccak
+Version: W-2024.09-SP5-4
+Date   : Tue Dec  1 00:36:41 2026
+****************************************
+
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   f_permutation_/n1094         8.00           8.76          -0.76  (VIOLATED)
+   f_permutation_/n1185         8.00           8.76          -0.76  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      2                  -1.53  
+
+1

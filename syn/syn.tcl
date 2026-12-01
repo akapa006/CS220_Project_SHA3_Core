@@ -30,8 +30,8 @@ link
 # ungroup -all -flatten -simple_names
 
 # Constraints
-# Clock definition: 1.6 ns period (625 MHz), 50% duty cycle
-create_clock -name "clk" -period 1.6 -waveform {0 0.8} [get_ports "clk"]
+# Clock definition: 1.8 ns period (555.6 MHz), 50% duty cycle
+create_clock -name "clk" -period 1.8 -waveform {0 0.9} [get_ports "clk"]
 set_dont_touch_network [get_clocks "clk"]
 
 # Input and output delays relative to clock
