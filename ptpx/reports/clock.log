@@ -2,7 +2,7 @@
 Report : clock
 Design : keccak
 Version: V-2023.12-SP5-4
-Date   : Sat Nov  7 22:08:39 2026
+Date   : Tue Dec  1 21:42:52 2026
 ****************************************
 
 Attributes:
@@ -12,6 +12,6 @@ Attributes:
 
 Clock             Period          Waveform            Attrs     Sources
 -----------------------------------------------------------------------
-clk                 2.50          {0 1.25}                      {clk}
+clk                 1.80          {0 0.9}                       {clk}
 
 1

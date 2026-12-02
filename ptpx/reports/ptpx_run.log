@@ -49,9 +49,9 @@ proc cfg {name default} {
     return $default
 }
 set NETLIST [cfg PT_NETLIST "../syn/keccak_synthesized.v"]
-../syn/keccak_synthesized.v
+../syn/runs/1.8ns/keccak_synthesized.v
 set SDC     [cfg PT_SDC     "../syn/keccak_const.sdc"]
-../syn/keccak_const.sdc
+../syn/runs/1.8ns/keccak_const.sdc
 set TOP     [cfg PT_TOP     "keccak"]
 keccak
 set VCD     [cfg PT_VCD     "../sim/keccak.vcd"]
@@ -87,15 +87,15 @@ Loading db file '/usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed
 read_verilog $NETLIST
 1
 link_design  $TOP
-Loading verilog file '/home/csgrad/dtang041/CS220_Project_SHA3_Core/syn/keccak_synthesized.v'
+Loading verilog file '/home/csgrad/dtang041/sha3_optB/syn/runs/1.8ns/keccak_synthesized.v'
 Linking design keccak...
 Information: Removing 5 unneeded designs..... (LNK-034)
-Information: 257 (87.41%) library cells are unused in library saed32rvt_ss0p75v125c..... (LNK-045)
-Information: 260 (88.44%) library cells are unused in library saed32lvt_ss0p75v125c..... (LNK-045)
-Information: 288 (97.96%) library cells are unused in library saed32hvt_ss0p75v125c..... (LNK-045)
-Information: total 805 library cells are unused (LNK-046)
+Information: 272 (92.52%) library cells are unused in library saed32rvt_ss0p75v125c..... (LNK-045)
+Information: 256 (87.07%) library cells are unused in library saed32lvt_ss0p75v125c..... (LNK-045)
+Information: 290 (98.64%) library cells are unused in library saed32hvt_ss0p75v125c..... (LNK-045)
+Information: total 818 library cells are unused (LNK-046)
 Design 'keccak' was successfully linked.
-Information: There are 25129 leaf cells, ports, hiers and 32497 nets in the design (LNK-047)
+Information: There are 14049 leaf cells, ports, hiers and 21151 nets in the design (LNK-047)
 1
 read_sdc     $SDC
 
@@ -109,18 +109,18 @@ if {$T_START ne "" && $T_END ne ""} {
     read_vcd -strip_path $STRIP $VCD
 }
 Information: Reading file keccak.vcd to annotate toggle rates on the design...
-Information: Reading vcd file '/home/csgrad/dtang041/CS220_Project_SHA3_Core/sim/keccak.vcd'
-Information: Simulation Start Time : 0.000000 ns, Simulation End Time : 69545.000000 ns, Total Simulation Time : 69545.000000 ns
+Information: Reading vcd file '/home/csgrad/dtang041/sha3_optB/sim/keccak.vcd'
+Information: Simulation Start Time : 0.000000 ns, Simulation End Time : 109315.800000 ns, Total Simulation Time : 109315.800000 ns
 
 ======================================================================
 Summary:
-Total number of nets = 26068
-Number of annotated nets = 26068 (100.00%)
-Total number of leaf cells = 24538
-Number of fully annotated leaf cells = 22330 (91.00%)
+Total number of nets = 14835
+Number of annotated nets = 14835 (100.00%)
+Total number of leaf cells = 13458
+Number of fully annotated leaf cells = 11820 (87.83%)
 ======================================================================
 
-Information: Total number of synthesis invariant points = 2288 , annotated synthesis invariant points = 2288, annotation_ratio = 100.00%
+Information: Total number of synthesis invariant points = 1750 , annotated synthesis invariant points = 1750, annotation_ratio = 100.00%
 1
 # ---- 4. power ----------------------------------------------------------------
 update_power
@@ -174,9 +174,9 @@ Information: Defining new variable 'VCD'. (CMD-041)
 
 Timing updates: 1 (1 implicit, 0 explicit) (0 incremental, 1 full, 0 logical)
 Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
-Maximum memory usage for this session: 2800.25 MB
-CPU usage for this session: 182 seconds 
-Elapsed time for this session: 192 seconds
+Maximum memory usage for this session: 2784.00 MB
+CPU usage for this session: 114 seconds 
+Elapsed time for this session: 114 seconds
 Diagnostics summary: 1 error, 1 warning, 28 informationals
 
 Thank you for using pt_shell!

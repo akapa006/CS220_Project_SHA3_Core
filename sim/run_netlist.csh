@@ -21,14 +21,16 @@
 # Expect: "ALL <NVEC> VECTORS PASSED"
 # =============================================================================
 if (! $?NVEC) setenv NVEC 200
+if (! $?PERIOD) setenv PERIOD 2.5
+if (! $?NETLIST) setenv NETLIST ../syn/keccak_synthesized.v
 set LIB = /usr/local/synopsys/pdk/SAED32_EDK/lib
 
 if (! -e lens.hex) then
     python3 ../sw/gen_vectors.py || exit 1
 endif
 
-vcs -full64 -timescale=1ns/1ps +define+P=2.5 +define+DUMP_VCD \
-    test_keccak_vectors.v ../syn/keccak_synthesized.v \
+vcs -full64 -timescale=1ns/1ps +define+P=$PERIOD +define+DUMP_VCD \
+    test_keccak_vectors.v $NETLIST \
     -v $LIB/stdcell_rvt/verilog/saed32nm.v \
     -v $LIB/stdcell_lvt/verilog/saed32nm_lvt.v \
     -v $LIB/stdcell_hvt/verilog/saed32nm_hvt.v \
