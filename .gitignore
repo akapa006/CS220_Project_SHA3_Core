@@ -10,8 +10,19 @@ syn/*.mr
 csrc/
 simv
 simv.daidir/
+simv_vectors.daidir/
 ucli.key
 *.vpd
 *.fsdb
 *.vcd
-syn/cksum_dir/
+*.hex
+# --- simulation build output and generated files (regenerate with sim/run_*.csh) ---
+simv*
+*.daidir/
+csrc/
+ucli.key
+*.vcd
+*.fsdb
+*.hex
+sim/*.log
+.nfs*
