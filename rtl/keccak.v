@@ -16,7 +16,7 @@
 
 /* "is_last" == 0 means byte number is 8, no matter what value "byte_num" is. */
 /* if "in_ready" == 0, then "is_last" should be 0. */
-/* the user switch to next "in" only if "ack" == 1. */
+/* the user may send a word only when "buffer_full" == 0. */
 
 `define low_pos(w,b)      ((w)*64 + (b)*8)
 `define low_pos2(w,b)     `low_pos(w,7-b)
@@ -32,12 +32,12 @@ module keccak(clk, reset, in, in_ready, is_last, byte_num, buffer_full, out, out
     output     [511:0] out;
     output reg         out_ready;
 
-    reg                state;     /* state == 0: user will send more input data
-                                   * state == 1: user will not send any data */
     wire       [575:0] padder_out,
                        padder_out_1; /* before reorder byte */
-    wire               padder_out_ready;
-    wire               f_ack;
+    wire               padder_out_ready,
+                       padder_out_last,
+                       padder_out_final;
+    wire               f_busy;
     wire      [1599:0] f_out;
     wire               f_out_ready;
     wire       [511:0] out1;      /* before reorder byte */
@@ -50,13 +50,7 @@ module keccak(clk, reset, in, in_ready, is_last, byte_num, buffer_full, out, out
       if (reset)
         i <= 0;
       else
-        i <= {i[21:0], state & f_ack};
-
-    always @ (posedge clk)
-      if (reset)
-        state <= 0;
-      else if (is_last)
-        state <= 1;
+        i <= {i[21:0], padder_out_final};
 
     /* reorder byte ~ ~ */
     generate
@@ -86,10 +80,10 @@ module keccak(clk, reset, in, in_ready, is_last, byte_num, buffer_full, out, out
         out_ready <= 1;
 
     padder
-      padder_ (clk, reset, in, in_ready, is_last, byte_num, buffer_full, padder_out_1, padder_out_ready, f_ack);
+      padder_ (clk, reset, in, in_ready, is_last, byte_num, buffer_full, padder_out_1, padder_out_ready, padder_out_last, padder_out_final, f_busy);
 
     f_permutation
-      f_permutation_ (clk, reset, padder_out, padder_out_ready, f_ack, f_out, f_out_ready);
+      f_permutation_ (clk, reset, padder_out, padder_out_ready, padder_out_last, f_out, f_out_ready, f_busy);
 endmodule
 
 `undef low_pos

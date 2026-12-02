@@ -16,45 +16,39 @@
 
 /* "is_last" == 0 means byte number is 8, no matter what value "byte_num" is. */
 /* if "in_ready" == 0, then "is_last" should be 0. */
-/* the user switch to next "in" only if "ack" == 1. */
 
-module padder(clk, reset, in, in_ready, is_last, byte_num, buffer_full, out, out_ready, f_ack);
+module padder(clk, reset, in, in_ready, is_last, byte_num, buffer_full, out, out_ready, out_last, out_final, f_busy);
     input              clk, reset;
     input      [63:0]  in;
     input              in_ready, is_last;
     input      [2:0]   byte_num;
     output             buffer_full; /* to "user" module */
-    output reg [575:0] out;         /* to "f_permutation" module */
+    output     [575:0] out;         /* to "f_permutation" module */
     output             out_ready;   /* to "f_permutation" module */
-    input              f_ack;       /* from "f_permutation" module */
+    output             out_last; 
+    output             out_final;
+    input              f_busy;       /* from "f_permutation" module */
     
     reg                state;       /* state == 0: user will send more input data
                                      * state == 1: user will not send any data */
-    reg                done;        /* == 1: out_ready should be 0 */
-    reg        [8:0]   i;           /* length of "out" buffer */
+    reg        [8:0]   w;           /* length of "out" buffer */
     wire       [63:0]  v0;          /* output of module "padder1" */
-    reg        [63:0]  v1;          /* to be shifted into register "out" */
-    wire               accept,      /* accept user input? */
-                       update;
+    wire        [63:0]  v1;          /* to be shifted into register "out" */
+    wire               accept;      /* accept user input? */
+    genvar             k;
     
-    assign buffer_full = i[8];
-    assign out_ready = buffer_full;
-    assign accept = (~ state) & in_ready & (~ buffer_full); // if state == 1, do not eat input
-    assign update = (accept | (state & (~ buffer_full))) & (~ done); // don't fill buffer if done
+    assign accept = (~ state) & in_ready & (~ f_busy);
+    assign out_ready = accept;
+    assign out_last = accept & (is_last | w[8]);
+    assign out_final = accept & is_last;
+    assign buffer_full = f_busy & (~ state);
+
 
     always @ (posedge clk)
       if (reset)
-        out <= 0;
-      else if (update)
-        out <= {out[575-64:0], v1};
-
-    always @ (posedge clk)
-      if (reset)
-        i <= 0;
-      else if (f_ack | update)
-        i <= {i[7:0], 1'b1} & {9{~ f_ack}};
-/*    if (f_ack)  i <= 0; */
-/*    if (update) i <= {i[7:0], 1'b1}; // increase length */
+        w <= 9'b1;
+      else if (accept)
+        w <= out_last ? 9'b1 : {w[7:0], 1'b0};
 
     always @ (posedge clk)
       if (reset)
@@ -62,27 +56,15 @@ module padder(clk, reset, in, in_ready, is_last, byte_num, buffer_full, out, out
       else if (is_last)
         state <= 1;
 
-    always @ (posedge clk)
-      if (reset)
-        done <= 0;
-      else if (state & out_ready)
-        done <= 1;
-
     padder1 p0 (in, byte_num, v0);
     
-    always @ (*)
-      begin
-        if (state)
-          begin
-            v1 = 0;
-            v1[7] = v1[7] | i[7]; /* "v1[7]" is the MSB of its last byte */
-          end
-        else if (is_last == 0)
-          v1 = in;
-        else
-          begin
-            v1 = v0;
-            v1[7] = v1[7] | i[7];
-          end
-      end
+    assign v1 = is_last ? v0 : in;
+    
+    generate
+      for (k = 0; k < 8; k = k + 1)
+        begin : SLOT
+          assign out[575-64*k : 512-64*k] = w[k] ? v1 : 64'h0;
+        end
+    endgenerate
+    assign out[63:0] = (w[8] ? v1 : 64'h0) | (is_last ? 64'h80 : 64'h0);
 endmodule

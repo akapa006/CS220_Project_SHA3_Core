@@ -1,0 +1,111 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+Design : keccak
+Version: W-2024.09-SP5-4
+Date   : Tue Dec  1 00:11:54 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: ss0p75v125c   Library: saed32hvt_ss0p75v125c
+Wire Load Model Mode: enclosed
+
+  Startpoint: byte_num[1]
+              (input port clocked by clk)
+  Endpoint: f_permutation_/out_reg_1552_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  keccak             70000                 saed32hvt_ss0p75v125c
+  padder1            8000                  saed32hvt_ss0p75v125c
+  padder             8000                  saed32hvt_ss0p75v125c
+  f_permutation      70000                 saed32hvt_ss0p75v125c
+  round              35000                 saed32hvt_ss0p75v125c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout     Trans      Incr       Path      Attributes
+  ---------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                             0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                              0.10       0.10 f
+  byte_num[1] (in)                                        0.10      0.00       0.10 f
+  byte_num[1] (net)                            13                   0.00       0.10 f
+  padder_/byte_num[1] (padder)                                      0.00       0.10 f
+  padder_/byte_num[1] (net)                                         0.00       0.10 f
+  padder_/p0/byte_num[1] (padder1)                                  0.00       0.10 f
+  padder_/p0/byte_num[1] (net)                                      0.00       0.10 f
+  padder_/p0/U16/Y (INVX32_LVT)                           0.04      0.03       0.13 r
+  padder_/p0/n2 (net)                           1                   0.00       0.13 r
+  padder_/p0/U15/Y (OR2X2_LVT)                            0.04      0.07       0.20 r
+  padder_/p0/n72 (net)                          4                   0.00       0.20 r
+  padder_/p0/U5/Y (AND2X1_LVT)                            0.04      0.07       0.27 r
+  padder_/p0/n35 (net)                          2                   0.00       0.27 r
+  padder_/p0/U4/Y (INVX2_LVT)                             0.04      0.03       0.30 f
+  padder_/p0/n32 (net)                          7                   0.00       0.30 f
+  padder_/p0/U56/Y (AND2X1_LVT)                           0.04      0.06       0.36 f
+  padder_/p0/out[27] (net)                      2                   0.00       0.36 f
+  padder_/p0/out[27] (padder1)                                      0.00       0.36 f
+  padder_/v0[27] (net)                                              0.00       0.36 f
+  padder_/U72/Y (OA22X2_LVT)                              0.07      0.11       0.47 f
+  padder_/n311 (net)                            8                   0.00       0.47 f
+  padder_/U19/Y (AND2X1_LVT)                              0.03      0.08       0.55 f
+  padder_/out[91] (net)                         1                   0.00       0.55 f
+  padder_/out[91] (padder)                                          0.00       0.55 f
+  padder_out[99] (net)                                              0.00       0.55 f
+  f_permutation_/in[99] (f_permutation)                             0.00       0.55 f
+  f_permutation_/in[99] (net)                                       0.00       0.55 f
+  f_permutation_/U399/Y (NAND2X0_LVT)                     0.09      0.07       0.61 r
+  f_permutation_/n1480 (net)                    1                   0.00       0.61 r
+  f_permutation_/U1201/Y (XNOR2X2_LVT)                    0.05      0.13       0.74 r
+  f_permutation_/round_in[1123] (net)           3                   0.00       0.74 r
+  f_permutation_/round_/in[1123] (round)                            0.00       0.74 r
+  f_permutation_/round_/in[1123] (net)                              0.00       0.74 r
+  f_permutation_/round_/U213/Y (XOR3X2_LVT)               0.06      0.08       0.82 f
+  f_permutation_/round_/n3 (net)                1                   0.00       0.82 f
+  f_permutation_/round_/U227/Y (XOR3X2_LVT)               0.06      0.11       0.93 r
+  f_permutation_/round_/n2679 (net)             2                   0.00       0.93 r
+  f_permutation_/round_/U207/Y (XNOR2X2_LVT)              0.08      0.16       1.09 r
+  f_permutation_/round_/n4694 (net)             5                   0.00       1.09 r
+  f_permutation_/round_/U206/Y (XNOR2X2_LVT)              0.05      0.10       1.20 f
+  f_permutation_/round_/n5504 (net)             4                   0.00       1.20 f
+  f_permutation_/round_/U2242/Y (NAND2X0_LVT)             0.09      0.08       1.28 r
+  f_permutation_/round_/n541 (net)              1                   0.00       1.28 r
+  f_permutation_/round_/U216/Y (XNOR2X2_LVT)              0.04      0.12       1.39 r
+  f_permutation_/round_/out[1552] (net)         1                   0.00       1.39 r
+  f_permutation_/round_/out[1552] (round)                           0.00       1.39 r
+  f_permutation_/round_out[1552] (net)                              0.00       1.39 r
+  f_permutation_/U1824/Y (AO22X1_LVT)                     0.04      0.07       1.46 r
+  f_permutation_/n2236 (net)                    1                   0.00       1.46 r
+  f_permutation_/out_reg_1552_/D (DFFX1_LVT)              0.04      0.00       1.46 r
+  data arrival time                                                            1.46
+
+  clock clk (rise edge)                                             1.70       1.70
+  clock network delay (ideal)                                       0.00       1.70
+  clock uncertainty                                                -0.20       1.50
+  f_permutation_/out_reg_1552_/CLK (DFFX1_LVT)                      0.00       1.50 r
+  library setup time                                               -0.06       1.44
+  data required time                                                           1.44
+  ---------------------------------------------------------------------------------------------------------
+  data required time                                                           1.44
+  data arrival time                                                           -1.46
+  ---------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                            -0.02
+
+
+1

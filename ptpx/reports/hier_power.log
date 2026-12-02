@@ -4,7 +4,7 @@ Report : Averaged Power
 	-nosplit
 Design : keccak
 Version: V-2023.12-SP5-4
-Date   : Sat Nov  7 22:08:39 2026
+Date   : Tue Dec  1 21:42:52 2026
 ****************************************
 
 
@@ -12,10 +12,10 @@ Date   : Sat Nov  7 22:08:39 2026
                                       Int      Switch   Leak     Total
 Hierarchy                             Power    Power    Power    Power    %
 ----------------------------------------------------------------------------------
-keccak                                3.63e-02 6.72e-03 1.24e-02 5.54e-02 100.0
-  padder_ (padder)                    8.22e-04 5.35e-05 7.91e-04 1.67e-03   3.0
-    p0 (padder1)                      1.23e-06 8.51e-07 2.38e-06 4.46e-06   0.0
-  f_permutation_ (f_permutation)      3.55e-02 6.67e-03 1.16e-02 5.38e-02  97.0
-    rconst_ (rconst2in1)              3.62e-06 1.72e-06 1.61e-06 6.95e-06   0.0
-    round_ (round2in1)                3.10e-02 5.90e-03 8.43e-03 4.53e-02  81.8
+keccak                                1.34e-02 3.13e-03 7.00e-03 2.36e-02 100.0
+  padder_ (padder)                    4.87e-05 1.66e-05 1.79e-04 2.44e-04   1.0
+    p0 (padder1)                      1.17e-06 5.02e-07 2.68e-05 2.85e-05   0.1
+  f_permutation_ (f_permutation)      1.33e-02 3.12e-03 6.82e-03 2.33e-02  98.8
+    rconst_ (rconst)                  4.56e-06 1.26e-06 1.13e-06 6.95e-06   0.0
+    round_ (round)                    8.56e-03 2.37e-03 3.52e-03 1.44e-02  61.3
 1
