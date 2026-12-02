@@ -56,12 +56,12 @@ read_vcd -strip_path $STRIP $VCD
 
 # One power sample per clock cycle (2.5 ns). Text waveform for plotting,
 # then the same waveform as FSDB for Verdi/nWave.
-set_power_analysis_options -waveform_interval 2.5 -waveform_format out  -waveform_output $RPT/power_wave
+set_power_analysis_options -waveform_interval 1.6 -waveform_format out  -waveform_output $RPT/power_wave
 update_power
 report_power -nosplit            > $RPT/tb_power.log
 report_power -nosplit -hierarchy > $RPT/tb_hier_power.log
 
-set_power_analysis_options -waveform_interval 2.5 -waveform_format fsdb -waveform_output $RPT/power_wave
+set_power_analysis_options -waveform_interval 1.6 -waveform_format fsdb -waveform_output $RPT/power_wave
 update_power
 
 exit
