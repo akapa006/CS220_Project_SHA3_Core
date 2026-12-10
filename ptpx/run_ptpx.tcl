@@ -11,8 +11,8 @@
 #
 # Inputs (hand-off points with the other folders; override any of them with
 # environment variables before running, e.g.  setenv PT_VCD ../sim/power.vcd)
-#   PT_NETLIST   ../syn/keccak_synthesized.v   from syn/
-#   PT_SDC       ../syn/keccak_const.sdc       from syn/  (clock = 2.5 ns)
+#   PT_NETLIST   ../syn/baseline_keccak_synthesized.v   from syn/
+#   PT_SDC       ../syn/baseline_keccak_const.sdc       from syn/  (clock = 2.5 ns)
 #   PT_TOP       keccak                        top module of the netlist
 #   PT_VCD       ../sim/keccak.vcd             from sim/ (netlist simulation)
 #   PT_STRIP     test_keccak_vec/uut           testbench path to the DUT in the VCD
@@ -28,8 +28,8 @@ proc cfg {name default} {
     return $default
 }
 
-set NETLIST [cfg PT_NETLIST "../syn/keccak_synthesized.v"]
-set SDC     [cfg PT_SDC     "../syn/keccak_const.sdc"]
+set NETLIST [cfg PT_NETLIST "../syn/baseline_keccak_synthesized.v"]
+set SDC     [cfg PT_SDC     "../syn/baseline_keccak_const.sdc"]
 set TOP     [cfg PT_TOP     "keccak"]
 set VCD     [cfg PT_VCD     "../sim/keccak.vcd"]
 set STRIP   [cfg PT_STRIP   "test_keccak_vec/uut"]

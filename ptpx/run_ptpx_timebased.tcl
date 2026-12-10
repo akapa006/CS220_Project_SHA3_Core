@@ -10,7 +10,7 @@
 #                                              and reports/power_wave.fsdb (Verdi)
 #
 # Inputs (same env-var overrides as run_ptpx.tcl):
-#   PT_NETLIST ../syn/keccak_synthesized.v   PT_SDC ../syn/keccak_const.sdc
+#   PT_NETLIST ../syn/baseline_keccak_synthesized.v   PT_SDC ../syn/baseline_keccak_const.sdc
 #   PT_TOP keccak   PT_VCD ../sim/keccak.vcd   PT_STRIP test_keccak_vec/uut
 #   PT_LIB_DIR /usr/local/synopsys/pdk/SAED32_EDK/lib
 #
@@ -25,8 +25,8 @@ proc cfg {name default} {
     return $default
 }
 
-set NETLIST [cfg PT_NETLIST "../syn/keccak_synthesized.v"]
-set SDC     [cfg PT_SDC     "../syn/keccak_const.sdc"]
+set NETLIST [cfg PT_NETLIST "../syn/baseline_keccak_synthesized.v"]
+set SDC     [cfg PT_SDC     "../syn/baseline_keccak_const.sdc"]
 set TOP     [cfg PT_TOP     "keccak"]
 set VCD     [cfg PT_VCD     "../sim/keccak.vcd"]
 set STRIP   [cfg PT_STRIP   "test_keccak_vec/uut"]

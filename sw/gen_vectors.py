@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
 """Generate test vectors for the Keccak-512 core (original Keccak padding, 0x01)."""
+# ---------------------------------------------------------------------------
+# Golden model vs. the optimizations (CS 220 final, Part 4)
+# This model computes Keccak-512 from the specification (24 rounds, 576-bit
+# rate, 0x01 padding). It did NOT need to change for either optimization:
+#   Opt A (folded permutation, 1 round/clock) and Opt B (bufferless absorption)
+#   change only how many clock cycles the hardware takes, not the digest.
+# The same 451 vectors (seed 1) are therefore the expected outputs for the
+# baseline, Opt A and Opt B, on RTL and on the synthesized netlists.
+# Cycle counts / latency of the optimized designs are modeled separately in
+# gen_small_packet_vectors.py.
+# ---------------------------------------------------------------------------
 import random
 import sys
 

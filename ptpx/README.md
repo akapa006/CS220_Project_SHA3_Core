@@ -4,14 +4,32 @@ Measures the **average power** of the synthesized SHA-3 core at its maximum
 frequency (2.5 ns, 400 MHz), using switching activity recorded from a
 gate-level simulation of a representative workload.
 
+
+## Quick start (final folder: baseline, Opt A, Opt B)
+
+From `ptpx/` on Bender (tcsh or bash):
+
+```
+./run_power.csh baseline        # 451-message netlist sim at 2.5 ns + averaged power -> reports/baseline/
+./run_power.csh optA            # 1.6 ns -> reports/optA/
+./run_power.csh optB            # 1.8 ns -> reports/optB/
+./run_power.csh optB peak       # 150 messages, time-based (peak) power -> reports/optB_peak/
+```
+
+`run_power.csh` sets `NETLIST/PT_NETLIST`, `PT_SDC`, `PERIOD/PT_PERIOD` and `NVEC`
+for the chosen design, runs `../sim/run_netlist.csh`, checks for
+"VECTORS PASSED", runs PrimeTime, moves the reports into `reports/<design>[_peak]/`
+and deletes the multi-GB `sim/keccak.vcd`. The sections below describe the
+original baseline-only flow; the defaults point at the baseline files.
+
 ## How it fits with the other folders
 
 PrimeTime is the last stage of the flow. It only reads files that the other
 folders produce, and nothing depends on its output.
 
 ```
-rtl/  Verilog ──► syn/  Design Compiler ──► syn/keccak_synthesized.v
-                                             syn/keccak_const.sdc
+rtl/  Verilog ──► syn/  Design Compiler ──► syn/baseline_keccak_synthesized.v
+                                             syn/baseline_keccak_const.sdc
 sim/  gen_vectors.py (golden model) ──► lens.hex, msgs.hex, digests.hex
       test_keccak_vectors.v + netlist, 2.5 ns clock ──► sim/keccak.vcd
                                                 │
@@ -20,8 +38,8 @@ ptpx/ PrimeTime PX: netlist + SDC + VCD + same libraries ──► ptpx/reports/
 
 | Input | Produced by | Default path | Convention both sides keep |
 |---|---|---|---|
-| Netlist | `syn/` | `../syn/keccak_synthesized.v` | top module `keccak` |
-| Constraints | `syn/` | `../syn/keccak_const.sdc` | same synthesis run as the netlist; clock `clk`, 2.5 ns |
+| Netlist | `syn/` | `../syn/baseline_keccak_synthesized.v` | top module `keccak` |
+| Constraints | `syn/` | `../syn/baseline_keccak_const.sdc` | same synthesis run as the netlist; clock `clk`, 2.5 ns |
 | Libraries | — | `/usr/local/synopsys/pdk/SAED32_EDK/lib` | identical to `syn/syn.tcl`: `saed32{rvt,lvt,hvt}_ss0p75v125c.db` (db_nldm) |
 | Workload | `sim/gen_vectors.py` | `sim/*.hex` | seed 1, original Keccak padding (0x01) |
 | Activity | `sim/run_netlist.csh` | `../sim/keccak.vcd` | DUT instance `test_keccak_vec.uut`, clock 2.5 ns |

@@ -1,7 +1,9 @@
 #!/bin/tcsh -f
 # =============================================================================
 # run_netlist.csh -- gate-level simulation of the synthesized netlist at the
-#                    synthesized clock (2.5 ns = 400 MHz), run from sim/
+#                    clock in $PERIOD (default 2.5 ns, baseline), run from sim/
+#   Defaults: NETLIST=../syn/baseline_keccak_synthesized.v PERIOD=2.5 NVEC=200.
+#   ../ptpx/run_power.csh sets NETLIST/PERIOD/NVEC for baseline, optA (1.6) or optB (1.8).
 #
 # Purpose
 #   1. Verification: the netlist must give the same hashes as the RTL.
@@ -22,7 +24,7 @@
 # =============================================================================
 if (! $?NVEC) setenv NVEC 200
 if (! $?PERIOD) setenv PERIOD 2.5
-if (! $?NETLIST) setenv NETLIST ../syn/keccak_synthesized.v
+if (! $?NETLIST) setenv NETLIST ../syn/baseline_keccak_synthesized.v
 set LIB = /usr/local/synopsys/pdk/SAED32_EDK/lib
 
 if (! -e lens.hex) then
