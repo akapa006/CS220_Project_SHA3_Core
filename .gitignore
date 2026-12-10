@@ -1,0 +1,17 @@
+csrc/
+simv*
+*.daidir/
+ucli.key
+*.vpd
+*.fsdb
+*.vcd
+syn/WORK/
+syn/alib-*/
+syn/cksum_dir/
+syn/*.pvl
+syn/*.syn
+syn/*.mr
+syn/*.svf
+syn/command.log
+syn/filenames*.log
+syn_check/
