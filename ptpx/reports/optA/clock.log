@@ -1,0 +1,17 @@
+****************************************
+Report : clock
+Design : keccak
+Version: V-2023.12-SP5-4
+Date   : Wed Dec  9 20:00:10 2026
+****************************************
+
+Attributes:
+    p - Propagated clock
+    G - Generated  clock
+    I - Inactive   clock
+
+Clock             Period          Waveform            Attrs     Sources
+-----------------------------------------------------------------------
+clk                 1.60          {0 0.8}                       {clk}
+
+1

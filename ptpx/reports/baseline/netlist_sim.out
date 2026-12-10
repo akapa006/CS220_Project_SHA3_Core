@@ -1,0 +1,4 @@
+wrote 451 vectors, 122972 bytes (seed 1)
+ALL 451 VECTORS PASSED
+-rw-r--r--. 1 dtang041 csgrad 4.4G Dec  9 19:54 keccak.vcd
+$finish at simulation time             69545000

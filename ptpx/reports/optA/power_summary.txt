@@ -1,0 +1,9 @@
+SHA-3 core average power (PrimeTime PX, averaged mode)
+Corner     : ss0p75v125c (RVT + LVT + HVT, db_nldm)
+Netlist    : ../syn/optA_keccak_synthesized.v   (top = keccak)
+Constraints: ../syn/optA_keccak_const.sdc
+Activity   : ../sim/keccak.vcd   (strip path test_keccak_vec/uut)
+internal_power   : 18.0155 mW
+switching_power  : 3.7961 mW
+leakage_power    : 8.1697 mW
+total_power      : 29.9813 mW

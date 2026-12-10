@@ -1,0 +1,81 @@
+****************************************
+Report : Averaged Power
+	-cell_power
+	-verbose
+	-sort_by cell_internal_power
+	-nosplit
+Design : keccak
+Version: V-2023.12-SP5-4
+Date   : Wed Dec  9 20:03:26 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_ss0p75v125c (File: /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p75v125c.db)
+    saed32lvt_ss0p75v125c (File: /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_ss0p75v125c.db)
+    saed32hvt_ss0p75v125c (File: /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_ss0p75v125c.db)
+
+
+Operating Conditions: ss0p75v125c   Library: saed32rvt_ss0p75v125c
+Wire Load Model Mode: enclosed
+
+Cell               Design       Wire_model  Library       Selection_type
+--------------------------------------------------------------------------------
+                   keccak       70000       saed32rvt_ss0p75v125c automatic-by-area
+padder_            padder       8000        saed32rvt_ss0p75v125c automatic-by-area
+padder_/p0         padder1      8000        saed32rvt_ss0p75v125c automatic-by-area
+f_permutation_     f_permutation 70000      saed32rvt_ss0p75v125c automatic-by-area
+f_permutation_/rconst_ rconst   ForQA       saed32rvt_ss0p75v125c automatic-by-area
+f_permutation_/round_ round     35000       saed32rvt_ss0p75v125c automatic-by-area
+
+Power-specific unit information :
+    Voltage Units = 1 V
+    Capacitance Units = 0.001 pf
+    Time Units = 1 ns
+    Dynamic Power Units = 1 W
+    Leakage Power Units = 1 W
+
+
+
+  Attributes
+  ----------
+      a  -  Annotated internal | leakage | switching power 
+      b  -  Black-box (unresolved) cell
+      c  -  Clock pin internal power only
+      d  -  Does not include clock pin internal power
+      h  -  Hierarchical cell
+
+                        Internal  Switching Leakage   Total
+Cell                    Power     Power     Power     Power    (     %)   Attrs
+--------------------------------------------------------------------------------
+f_permutation_             0.0133 3.118e-03 6.820e-03    0.0233 (98.76%)  h
+padder_                 4.871e-05 1.665e-05 1.789e-04 2.443e-04 ( 1.04%)  h
+out_ready_reg           1.887e-06 1.293e-08 1.620e-07 2.062e-06 ( 0.01%)  
+i_reg_0_                1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_1_                1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_2_                1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_3_                1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_4_                1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_5_                1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_6_                1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_7_                1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_8_                1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_9_                1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_10_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_11_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_12_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_13_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_14_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_15_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_16_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_17_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_18_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_19_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_20_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_21_               1.834e-06 1.750e-09 1.688e-07 2.004e-06 ( 0.01%)  
+i_reg_22_               1.831e-06 1.228e-09 1.688e-07 2.001e-06 ( 0.01%)  
+U52                     7.252e-09 1.268e-09 3.672e-08 4.524e-08 ( 0.00%)  
+U28                     1.469e-09 1.086e-09 1.556e-09 4.111e-09 ( 0.00%)  
+--------------------------------------------------------------------------------
+Totals (28 cells)          0.0134 3.135e-03 7.003e-03    0.0236 (100.0%)
+1

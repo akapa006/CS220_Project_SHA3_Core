@@ -1,0 +1,60 @@
+****************************************
+Report : Averaged Power
+	-verbose
+	-nosplit
+Design : keccak
+Version: V-2023.12-SP5-4
+Date   : Wed Dec  9 20:03:26 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_ss0p75v125c (File: /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_ss0p75v125c.db)
+    saed32lvt_ss0p75v125c (File: /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_lvt/db_nldm/saed32lvt_ss0p75v125c.db)
+    saed32hvt_ss0p75v125c (File: /usr/local/synopsys/pdk/SAED32_EDK/lib/stdcell_hvt/db_nldm/saed32hvt_ss0p75v125c.db)
+
+
+Operating Conditions: ss0p75v125c   Library: saed32rvt_ss0p75v125c
+Wire Load Model Mode: enclosed
+
+Cell               Design       Wire_model  Library       Selection_type
+--------------------------------------------------------------------------------
+                   keccak       70000       saed32rvt_ss0p75v125c automatic-by-area
+padder_            padder       8000        saed32rvt_ss0p75v125c automatic-by-area
+padder_/p0         padder1      8000        saed32rvt_ss0p75v125c automatic-by-area
+f_permutation_     f_permutation 70000      saed32rvt_ss0p75v125c automatic-by-area
+f_permutation_/rconst_ rconst   ForQA       saed32rvt_ss0p75v125c automatic-by-area
+f_permutation_/round_ round     35000       saed32rvt_ss0p75v125c automatic-by-area
+
+Power-specific unit information :
+    Voltage Units = 1 V
+    Capacitance Units = 0.001 pf
+    Time Units = 1 ns
+    Dynamic Power Units = 1 W
+    Leakage Power Units = 1 W
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network           3.077e-03    0.0000    0.0000 3.077e-03 (13.05%)  i
+register                4.929e-04 3.913e-04 2.236e-03 3.120e-03 (13.23%)  
+combinational           9.873e-03 2.744e-03 4.767e-03    0.0174 (73.72%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  = 3.135e-03   (13.29%)
+  Cell Internal Power  =    0.0134   (57.01%)
+  Cell Leakage Power   = 7.003e-03   (29.70%)
+                         ---------
+Total Power            =    0.0236  (100.00%)
+
+1

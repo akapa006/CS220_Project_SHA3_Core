@@ -1,0 +1,39 @@
+****************************************
+Report : Time Based Power
+	-nosplit
+Design : keccak
+Version: V-2023.12-SP5-4
+Date   : Wed Dec  9 20:40:00 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total               Peak         Peak            Glitch    X-tran
+Power Group             Power     Power      Power      Power   (     %)    Power        Time            Power     Power    Attrs
+----------------------------------------------------------------------------------------------------------------------------------
+clock_network           3.075e-03    0.0000    0.0000 3.075e-03 (17.96%)      N/A         N/A             0.0000    0.0000  i
+register                6.547e-04 4.099e-04 2.198e-03 3.263e-03 (19.06%)      N/A         N/A          1.696e-06    0.0000  
+combinational           4.938e-03 1.077e-03 4.766e-03    0.0108 (62.98%)      N/A         N/A          1.973e-05    0.0000  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)      N/A         N/A             0.0000    0.0000  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)      N/A         N/A             0.0000    0.0000  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)      N/A         N/A             0.0000    0.0000  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)      N/A         N/A             0.0000    0.0000  
+
+  Net Switching Power  = 1.487e-03   ( 8.69%)
+  Cell Internal Power  = 8.668e-03   (50.63%)
+  Cell Leakage Power   = 6.964e-03   (40.68%)
+                         ---------
+Total Power            =    0.0171  (100.00%)
+
+X Transition Power     =    0.0000
+Glitching Power        = 2.143e-05
+
+Peak Power             =    0.0219
+Peak Time              =  10555.20
+
+1
