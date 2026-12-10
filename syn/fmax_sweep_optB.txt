@@ -1,0 +1,10 @@
+period(ns)  freq(MHz)  slack(ns)   crit_path(ns)  levels  cells   cell_area(um2)  DRV
+1.8         555.6      0.00        1.54           16      13458   47991           2 (max_cap, 0.76 fF over 8 fF)
+1.7         588.2      -0.02 FAIL  1.46           16      13602   47937           -
+1.6         625        -0.07 FAIL  1.41           14      13851   48859           -
+
+# Opt B (Opt A + bufferless absorption), same syn.tcl flow and libraries as baseline/optA.
+# Opt B starts from Opt A's 625 MHz result: 1.6 and 1.7 ns fail setup, so the maximum
+# frequency is 1.8 ns (555.6 MHz). The 1.8 ns netlist is syn/optB_keccak_synthesized.v.
+# Opt B's critical path is longer than Opt A's because the word being absorbed is XORed
+# into the state in the same cycle (no 576-bit buffer), adding logic in front of the state register.
